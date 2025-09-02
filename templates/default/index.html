@@ -1,0 +1,66 @@
+{{ define "default/index.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="/static/css/base.css" >
+</head>
+<body>
+    {{template "pubilc/page_header.html" .}}
+    <h2>{{.title}}</h2>
+
+    <!--变量赋值-->
+    {{$t := .title}}
+
+    <br>
+    <h4>{{$t}}</h4>
+
+    {{if ge .score 60}}
+    <p>及格</p>
+    {{else}}
+    <p>不及格</p>
+    {{end}}
+
+
+    {{if gt .score 90}}
+    <p>优秀</p>
+    {{else if gt .score 80}}
+    <p>良好</p>
+    {{else}}
+    <p>及格</p>
+    {{end}}
+
+    <!-- 遍历-->
+    <ul>
+        {{range $key,$value := .hobby}}
+        <li>{{$key}}--------{{$value}}</li>
+        {{end}}
+    </ul>
+
+     <!-- 遍历加判断 -->
+     <ul>
+        {{range $key,$value := .testSlice}}
+        <li>{{$key}}--------{{$value}}</li>
+        {{else}}
+        <li>数组没有数据</li>
+        {{end}}
+    </ul>
+
+    <!-- 解析结构体 -->
+     {{with .news}}
+        <p>{{.Title}}</p>
+        <p>{{.Desc}}</p>
+     {{end}}
+
+     <!--模板函数-->
+     <p>{{len .title}}</p>
+
+     <!--自定义模板函数-->
+    <p>{{UnixToTime .date}}</p>
+
+     {{template "pubilc/page_footer.html" .}}
+</body>
+</html>
+{{end}}
